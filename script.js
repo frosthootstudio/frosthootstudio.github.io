@@ -12,7 +12,6 @@ const STUDIO_CONFIG = {
   email: "frosthoot.studio@gmail.com",
   links: {
     github: "https://github.com/frosthootstudio",
-    prayerAppGithub: "https://github.com/frosthootstudio/prayer_app",
     opencodeRepo: "https://github.com/frosthootstudio/opencode-termux",
     playStore: "https://play.google.com/store/apps/details?id=studio.frosthoot.prayer_app",
     linkedin: "https://linkedin.com/in/", // Paste profile LinkedIn di sini
@@ -26,52 +25,63 @@ const STUDIO_CONFIG = {
 // ==========================================================================
 const CASE_STUDIES = {
   prayer_app: {
-    badge: "Consumer Utility • Live di Google Play",
+    badge: "Consumer App • Tersedia di Google Play",
     badgeClass: "badge-pulse",
-    title: "Waktu Shalat — 100% Offline-First & Bebas Iklan",
-    subtitle: "Aplikasi Ibadah Muslim Harian Tanpa Distraksi & Tanpa Ketergantungan Internet",
-    problem: "Sebagian besar aplikasi jadwal shalat di pasaran dipenuhi iklan banner/interstitial yang mengganggu kekhusyukan dan menuntut sambungan GPS online terus menerus yang boros baterai dan sering lambat dibuka.",
-    solution: "Merancang arsitektur murni Offline-First menggunakan library pure-Dart `adhan` dengan pangkalan data koordinat seluruh kota di Indonesia tanpa butuh GPS. Seluruh dependensi iklan dihapus total (100% gratis & bersih selamanya).",
+    title: "Waktu Shalat — Pendamping Ibadah dengan Fungsi Inti Offline",
+    subtitle: "Versi 2.1.3 di Google Play • Tanpa SDK iklan pihak ketiga",
+    problem: "Aplikasi ibadah harian perlu tetap berguna saat sinyal lemah, tanpa iklan yang mengganggu, dan tanpa membuat baterai cepat habis. Teks Al-Qur'an, tafsir, dan audio juga perlu strategi cache yang jelas agar tidak bergantung pada koneksi terus-menerus.",
+    solution: "Perhitungan shalat dan arah kiblat dilakukan di perangkat. Lokasi dapat diambil dari GPS atau dipilih manual dari daftar kota. Teks Al-Qur'an, terjemahan, dan tafsir disimpan memakai Hive; murottal diunduh saat dibutuhkan lalu diputar dari cache. Tidak ada SDK iklan yang dipasang.",
     highlights: [
-      "Kalkulasi shalat presisi & arah kiblat offline (Adhan + Flutter Compass).",
-      "Al-Qur'an 30 Juz & Tafsir Ringkas Kemenag RI dengan sistem cache Hive lokal (365 hari TTL).",
-      "Murottal Audio Cache: Pengunduhan surah per qari ke memori lokal untuk pemutaran tanpa kuota.",
-      "Backup & Restore Mandiri: Ekspor dan impor data checklist ibadah, bookmark ayat, dan streak ke format JSON.",
-      "Tasbih digital terintegrasi haptic feedback halus dan pengingat puasa sunnah dinamis."
+      "Jadwal shalat dihitung offline; lokasi dapat dipilih manual dari daftar kota atau memakai GPS.",
+      "Al-Qur'an 114 surah, terjemahan, dan Tafsir Ringkas Kemenag RI; teks di-cache hingga satu tahun.",
+      "Murottal dapat diunduh untuk diputar offline; notifikasi adzan dan widget beranda tersedia.",
+      "Backup & restore data ibadah ke JSON; tidak ada SDK iklan pihak ketiga."
     ],
-    techStack: ["Flutter", "Dart", "Hive NoSQL", "adhan", "just_audio", "Android Native"],
+    techStack: ["Flutter", "Dart", "Hive", "adhan", "geolocator", "just_audio", "Android Native"],
     actionUrl: STUDIO_CONFIG.links.playStore,
     actionLabel: "Buka di Google Play"
   },
   shift_calendar: {
-    badge: "Workplace Utility • Internal Production v1.1.9",
+    badge: "Workplace Tool • Closed Beta v1.2.0",
     badgeClass: "badge-blue",
     title: "Shift Calendar — Kalender Rotasi 4 Tim 12-Hari",
-    subtitle: "Sistem Penjadwalan & Pengingat Rotasi Kerja Operasional Pabrik",
-    problem: "Pekerja industri dengan sistem kerja rotasi 4 regu (Alpha, Bravo, Charlie, Delta) siklus 12 hari sering kesulitan mencocokkan jadwal shift kerja dengan agenda keluarga atau hari libur nasional. Selain itu, sistem operasi Android agresif (seperti MIUI/HyperOS) sering mematikan notifikasi alarm shift di background.",
-    solution: "Merancang aplikasi kalender khusus rotasi shift dengan algoritma kalkulasi siklus otomatis lintas tahun, integrasi Google Calendar API untuk hari libur nasional, dan Native Android Homescreen Widget.",
+    subtitle: "Closed beta versi 1.2.0 (build 25); distribusi masih terbatas.",
+    problem: "Pekerja rotasi 4 tim perlu mencocokkan siklus 12 hari dengan agenda keluarga dan hari libur. Di sisi lain, ROM Android yang agresif dapat mematikan pengingat shift di background.",
+    solution: "Aplikasi menghitung siklus 12 hari secara lokal, menampilkan shift aktif lewat widget, dan menyimpan catatan harian di perangkat. Hari libur nasional diambil dari Google Calendar API dengan fallback data lokal. Panduan baterai OEM membantu menjaga alarm tetap berjalan.",
     highlights: [
-      "Algoritma Siklus Otomatis via ShiftScheduleService: Menghitung posisi shift setiap tim secara instan hingga bertahun-tahun ke depan.",
-      "Native Android Homescreen Widget: Pekerja dapat langsung melihat jadwal shift hari ini dan besok langsung dari beranda HP tanpa membuka aplikasi.",
-      "OEM Battery Keepalive Foreground Service: Notifikasi pengingat shift dan catatan harian tetap berbunyi tepat waktu meski pada ROM agresif pembersih RAM.",
-      "Sinkronisasi Hari Libur Nasional secara real-time via integrasi Google Cloud Calendar API."
+      "Siklus 12 hari untuk tim Alpha–Delta dihitung otomatis lintas tahun.",
+      "Widget beranda menampilkan shift aktif; pengingat dan catatan harian tersimpan lokal.",
+      "Hari libur nasional disinkronkan via Google Calendar API, dengan fallback lokal saat offline.",
+      "Panduan optimasi baterai OEM untuk MIUI/HyperOS/ColorOS."
     ],
-    techStack: ["Flutter", "Dart", "Android AppWidgetProvider", "Google Calendar API", "Awesome Notifications"],
-    actionUrl: "#",
-    actionLabel: "Alat Operasional Internal"
+    techStack: ["Flutter", "Dart", "SharedPreferences", "Android AppWidget", "Google Calendar API", "Awesome Notifications"],
+    actionUrl: null,
+    actionLabel: null,
+    gallery: [
+      {
+        src: "assets/images/shift_calendar_dark.png",
+        alt: "Screenshot kalender Shift Calendar mode gelap dengan shift dial dan kalender November 2026",
+        caption: "Kalender mode gelap (screenshot asli v1.2.0)."
+      },
+      {
+        src: "assets/images/shift_calendar_light.png",
+        alt: "Screenshot kalender Shift Calendar mode terang dengan shift dial dan kalender November 2026",
+        caption: "Kalender mode terang (screenshot asli v1.2.0)."
+      }
+    ]
   },
   opencode_termux: {
-    badge: "Developer Tool • Open Source",
+    badge: "Developer Tool • Open Source v0.2.4",
     badgeClass: "badge-cyan",
     title: "OpenCode Termux — AI Coding Agent Native di Android",
-    subtitle: "OpenCode 2 di Termux aarch64 tanpa proot, tanpa Ubuntu, dan tanpa root",
+    subtitle: "OpenCode 2 di Termux aarch64, tanpa proot, Ubuntu, atau root.",
     problem: "Binary resmi OpenCode linux-arm64 dibangun untuk glibc, sedangkan Termux memakai Bionic. Menjalankannya langsung gagal, sementara proot Ubuntu terlalu berat untuk HP dan memakan storage.",
-    solution: "Installer memakai glibc-runner Termux, mem-patch interpreter ELF dengan patchelf, menulis launcher yang menghapus LD_PRELOAD, menstabilkan PTY helper, dan menyediakan skrip repatch, health check, backup, serta sandbox mode.",
+    solution: "Installer memakai glibc-runner Termux, mem-patch interpreter ELF dengan patchelf, menulis launcher yang menghapus LD_PRELOAD, dan menstabilkan PTY helper. Tersedia skrip repatch, health check, backup GPG opsional, serta mode sandbox.",
     highlights: [
-      "Native Termux aarch64: glibc loader + patchelf, tanpa proot dan tanpa root.",
-      "Launcher PTY stabil dengan OPENCODE_PTY_BIN dan socket di $PREFIX/tmp/oc-pty.",
-      "Installer, repatch, health check, backup terenkripsi, dan sandbox mode.",
-      "Dokumentasi teknis lengkap plus bot Telegram daily/trading."
+      "OpenCode 2 native di Termux aarch64; tanpa proot dan tanpa root.",
+      "Launcher PTY stabil, opencode-repatch, dan opencode-health.",
+      "opencode-backup dengan enkripsi GPG opsional; mode --sandbox mengisolasi data.",
+      "Lisensi MIT; dokumentasi instalasi, troubleshooting, dan kompatibilitas."
     ],
     techStack: ["Bash", "Termux", "glibc", "patchelf", "OpenCode"],
     actionUrl: STUDIO_CONFIG.links.opencodeRepo,
@@ -172,7 +182,10 @@ function initModalHandlers() {
   const modalProblem = document.getElementById("modalProblem");
   const modalSolution = document.getElementById("modalSolution");
   const modalHighlights = document.getElementById("modalHighlights");
+  const modalGallerySection = document.getElementById("modalGallerySection");
+  const modalGallery = document.getElementById("modalGallery");
   const modalTechStack = document.getElementById("modalTechStack");
+  const modalActionWrap = document.getElementById("modalActionWrap");
   const modalActionBtn = document.getElementById("modalActionBtn");
 
   if (!modalOverlay) return;
@@ -201,6 +214,29 @@ function initModalHandlers() {
         modalHighlights.appendChild(li);
       });
 
+      // Populate gallery (only when original screenshots are available)
+      const gallery = Array.isArray(data.gallery) ? data.gallery : [];
+      modalGallery.innerHTML = "";
+      modalGallerySection.hidden = gallery.length === 0;
+
+      gallery.forEach(item => {
+        const figure = document.createElement("figure");
+        const img = document.createElement("img");
+        const caption = document.createElement("figcaption");
+
+        img.src = item.src;
+        img.alt = item.alt;
+        img.width = 720;
+        img.height = 1600;
+        img.loading = "lazy";
+        img.decoding = "async";
+        caption.textContent = item.caption;
+
+        figure.appendChild(img);
+        figure.appendChild(caption);
+        modalGallery.appendChild(figure);
+      });
+
       // Populate tech stack
       modalTechStack.innerHTML = "";
       data.techStack.forEach(t => {
@@ -210,14 +246,15 @@ function initModalHandlers() {
         modalTechStack.appendChild(span);
       });
 
-      // Modal action button
-      if (data.actionUrl && data.actionUrl !== "#") {
+      // Modal action button (hidden when no verified public destination exists)
+      const hasAction = Boolean(data.actionUrl && data.actionUrl !== "#");
+      modalActionWrap.style.display = hasAction ? "flex" : "none";
+
+      if (hasAction) {
         modalActionBtn.href = data.actionUrl;
         modalActionBtn.textContent = data.actionLabel;
-        modalActionBtn.style.display = "inline-flex";
         modalActionBtn.target = "_blank";
-      } else {
-        modalActionBtn.style.display = "none";
+        modalActionBtn.rel = "noopener noreferrer";
       }
 
       modalOverlay.classList.add("active");
