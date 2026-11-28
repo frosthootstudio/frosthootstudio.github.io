@@ -38,17 +38,17 @@
   <!-- Header & Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-      <a href="#home" class="brand" id="brandLink">
-        <img src="assets/images/logo.svg" alt="FrostHoot Studio Logo" class="brand-logo" width="42" height="42">
+      <a href="#home" class="brand" id="brandLink" aria-label="FrostHoot Studio — Beranda">
+        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="42" height="42">
         <div class="brand-text">
           <span class="brand-name">FrostHoot</span>
           <span class="brand-sub">Studio // Babah</span>
         </div>
       </a>
 
-      <nav>
+      <nav aria-label="Navigasi utama">
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#home" class="nav-link active" id="navHome">Beranda</a></li>
+          <li><a href="#home" class="nav-link active" id="navHome" aria-current="location">Beranda</a></li>
           <li><a href="#portfolio" class="nav-link" id="navPortfolio">Proyek</a></li>
           <li><a href="#advantage" class="nav-link" id="navAdvantage">Keunggulan</a></li>
           <li><a href="#tech" class="nav-link" id="navTech">Tech Stack</a></li>
@@ -58,8 +58,8 @@
 
       <div class="nav-actions">
         <a href="#contact" class="btn btn-primary btn-sm" id="btnNavCollab">Diskusi Proyek</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
-          ☰
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka menu navigasi" aria-controls="navMenu" aria-expanded="false">
+          <span id="mobileToggleIcon" aria-hidden="true">☰</span>
         </button>
       </div>
     </div>
@@ -71,35 +71,32 @@
       <div class="container">
         <div class="hero-pill-badge">
           <span class="badge badge-pulse">
-            <span class="pulse-dot"></span>
-            Tiga Produk Pilihan • Ibadah, Shift Kerja &amp; AI Coding
+            <span class="pulse-dot" aria-hidden="true"></span>
+            FROSTHOOT STUDIO • ANDROID &amp; OPEN SOURCE
           </span>
         </div>
 
         <h1 class="hero-title">
-          Tiga Produk Digital untuk<br>
-          <span class="gradient-text">Ibadah, Shift Kerja &amp; Coding di Android</span>
+          Membangun produk digital untuk <span class="gradient-text">kebutuhan&nbsp;nyata.</span>
         </h1>
 
         <div class="hero-tagline-wrapper">
           <span class="hero-tagline" id="typingTagline"></span>
-          <span class="typing-cursor"></span>
+          <span class="typing-cursor" aria-hidden="true"></span>
         </div>
 
         <p class="hero-desc">
-          <strong>Waktu Shalat</strong> untuk ibadah yang bersih dan offline,
-          <strong>Shift Calendar</strong> untuk rotasi kerja 4 regu, dan
-          <strong>OpenCode Termux</strong> untuk menjalankan AI coding agent native
-          di Android — tanpa proot dan tanpa root.
+          Dari aplikasi ibadah dan kalender shift hingga AI coding di Android—dibangun
+          dari masalah nyata dan dirancang agar praktis digunakan.
         </p>
 
         <div class="hero-cta">
           <a href="#portfolio" class="btn btn-primary" id="btnHeroExplore">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            Lihat Tiga Produk
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Lihat Karya
           </a>
           <a href="#contact" class="btn btn-secondary" id="btnHeroContact">
-            Mari Terhubung
+            Diskusi Proyek
           </a>
         </div>
 

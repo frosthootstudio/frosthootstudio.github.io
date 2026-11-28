@@ -87,10 +87,10 @@ function initTypingAnimation() {
   if (!targetElement) return;
 
   const phrases = [
-    "Waktu Shalat · Shift Calendar · OpenCode Termux",
-    "Offline-First Apps & AI Coding di Android",
-    "Operator by Day ⚙️ · Indie App Builder by Night 🌙",
-    "Turning Real-World Problems into Apps 🚀"
+    "Membangun dari masalah nyata ⚙️",
+    "Offline-first, open source, dan praktis 🚀",
+    "Android · Flutter · AI coding 🤖",
+    "Turning real problems into apps 🌙"
   ];
 
   let phraseIndex = 0;
@@ -278,19 +278,48 @@ function initCopyEmail() {
 // ==========================================================================
 function initNavigation() {
   const toggleBtn = document.getElementById("mobileToggle");
+  const toggleIcon = document.getElementById("mobileToggleIcon");
   const navMenu = document.getElementById("navMenu");
   const navLinks = document.querySelectorAll(".nav-link");
+  const firstNavLink = navMenu ? navMenu.querySelector(".nav-link") : null;
 
   if (toggleBtn && navMenu) {
+    const setMenu = (open) => {
+      navMenu.classList.toggle("mobile-open", open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      toggleBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+      if (toggleIcon) toggleIcon.textContent = open ? "✕" : "☰";
+    };
+
     toggleBtn.addEventListener("click", () => {
-      navMenu.classList.toggle("mobile-open");
+      const willOpen = !navMenu.classList.contains("mobile-open");
+      setMenu(willOpen);
+      if (willOpen && firstNavLink) firstNavLink.focus();
     });
 
     // Close when clicking nav items
     navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("mobile-open");
-      });
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    // Close with Escape and return focus to the toggle
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navMenu.classList.contains("mobile-open")) {
+        setMenu(false);
+        toggleBtn.focus();
+      }
+    });
+
+    // Close when clicking outside the menu
+    document.addEventListener("click", (event) => {
+      if (!navMenu.classList.contains("mobile-open")) return;
+      if (navMenu.contains(event.target) || toggleBtn.contains(event.target)) return;
+      setMenu(false);
+    });
+
+    // Reset state when returning to desktop layout
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860) setMenu(false);
     });
   }
 
@@ -306,9 +335,12 @@ function initNavigation() {
 
       if (scrollPos >= top && scrollPos < top + height) {
         navLinks.forEach(link => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("active");
+          const isActive = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
           }
         });
       }
