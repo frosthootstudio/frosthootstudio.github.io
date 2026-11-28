@@ -12,7 +12,7 @@
 
 **Situs resmi dan etalase digital FrostHoot Studio oleh Babah. Memuat portofolio aplikasi, arsitektur rekayasa perangkat lunak, verifikasi resmi Google AdMob (`app-ads.txt`), dan kebijakan privasi aplikasi.**
 
-[🌐 Kunjungi Website](https://frosthootstudio.github.io/) • [📱 Showcase Proyek](#-proyek-yang-ditampilkan) • [🛡️ AdMob app-ads.txt](#️-verifikasi-google-admob-app-adstxt) • [📂 Struktur Berkas](#-struktur-berkas)
+[🌐 Kunjungi Website](https://frosthootstudio.github.io/) • [📱 Tiga Produk](#-tiga-produk-yang-ditampilkan) • [🛡️ AdMob app-ads.txt](#️-verifikasi-google-admob-app-adstxt) • [📂 Struktur Berkas](#-struktur-berkas)
 
 <br/>
 
@@ -22,7 +22,7 @@
 
 ## 📌 Ringkasan
 
-Repository ini mengelola **[frosthootstudio.github.io](https://frosthootstudio.github.io/)**, platform web statis berkecepatan tinggi yang di-host di GitHub Pages. Situs ini berfungsi sebagai representasi publik FrostHoot Studio, menyajikan portofolio aplikasi mobile bernilai tinggi, bukti keahlian rekayasa sistem *Offline-First*, serta memenuhi prasyarat kepatuhan Google Play Store (Kebijakan Privasi & validasi crawler AdMob).
+Repository ini mengelola **[frosthootstudio.github.io](https://frosthootstudio.github.io/)**, platform web statis berkecepatan tinggi yang di-host di GitHub Pages. Situs ini menampilkan tiga produk utama — **Waktu Shalat**, **Shift Calendar**, dan **OpenCode Termux** — serta memenuhi prasyarat kepatuhan Google Play Store (Kebijakan Privasi & validasi crawler AdMob).
 
 ---
 
@@ -35,7 +35,7 @@ Repository ini mengelola **[frosthootstudio.github.io](https://frosthootstudio.g
 
 ---
 
-## 📱 Proyek yang Ditampilkan
+## 📱 Tiga Produk yang Ditampilkan
 
 1. 🕌 **Waktu Shalat**  
    Aplikasi pendamping ibadah Muslim presisi tinggi dengan perhitungan astronomi offline tanpa beban GPS terus-menerus, kompas kiblat pure Dart, audio murottal latar belakang, dan tanpa iklan invasif. Terbit langsung di [Google Play Store](https://play.google.com/store/apps/details?id=studio.frosthoot.prayer_app).
@@ -43,11 +43,8 @@ Repository ini mengelola **[frosthootstudio.github.io](https://frosthootstudio.g
 2. 🗓️ **Shift Calendar**  
    Kalender kerja operasional rotasi 4 tim (Alpha, Bravo, Charlie, Delta) dengan siklus 12 hari, integrasi native Android homescreen widget, notifikasi alarm shift, dan sinkronisasi hari libur nasional via Google Calendar API.
 
-3. 🛠️ **SiJaga (i_fix)**  
-   Platform pelaporan kerusakan dan penugasan perbaikan peralatan pabrik industri berat (H2 Plant, GPU, Fraksinasi, Reaktor) dengan Role-Based Access Control (Operator, Mekanik, Pengawas, Supervisor), antrean offline SQLite, sinkronisasi otomatis Supabase, serta ekspor PDF/Excel.
-
-4. 💌 **Sebar Bahagia (FrostHoot Invite)**  
-   Platform undangan pernikahan digital berbasis Next.js 16, React 19, dan Tailwind CSS v4 dengan dukungan multi-klien via URL personal, RSVP interaktif tersinkron Supabase, dan desain elegan.
+3. 🧑‍💻 **OpenCode Termux**
+   Menjalankan OpenCode 2 native di Termux Android aarch64 tanpa proot, Ubuntu, atau root. Installer memakai glibc-runner + patchelf, launcher PTY stabil, `opencode-repatch`, health check, backup terenkripsi, sandbox mode, dan bot Telegram daily/trading. Repo: [frosthootstudio/opencode-termux](https://github.com/frosthootstudio/opencode-termux).
 
 ---
 

@@ -13,6 +13,7 @@ const STUDIO_CONFIG = {
   links: {
     github: "https://github.com/frosthootstudio",
     prayerAppGithub: "https://github.com/frosthootstudio/prayer_app",
+    opencodeRepo: "https://github.com/frosthootstudio/opencode-termux",
     playStore: "https://play.google.com/store/apps/details?id=studio.frosthoot.prayer_app",
     linkedin: "https://linkedin.com/in/", // Paste profile LinkedIn di sini
     instagram: "https://instagram.com/",
@@ -42,24 +43,6 @@ const CASE_STUDIES = {
     actionUrl: STUDIO_CONFIG.links.playStore,
     actionLabel: "Buka di Google Play"
   },
-  sijaga: {
-    badge: "Enterprise Internal • Plant Maintenance",
-    badgeClass: "badge-purple",
-    title: "SiJaga (i_fix) — Plant Maintenance & Ticketing System",
-    subtitle: "Sistem Pelaporan & Penugasan Perbaikan Unit Kritis Industri Pabrik",
-    problem: "Di area fasilitas pabrik kimia/industri (seperti area H2 Plant, GPU, Fraksinasi, Reaktor), sinyal seluler sering kali hilang (blank spot). Pelaporan kerusakan mekanik/instrumen yang masih manual via kertas atau chat sering hilang jejak dan lambat ditindaklanjuti.",
-    solution: "Membangun sistem pelaporan terstruktur dengan arsitektur Offline-First SQLite di mobile. Laporan kerusakan tetap dapat dibuat dan difoto di lapangan tanpa sinyal; aplikasi otomatis mengantre dan menyinkronkan data ke Supabase Realtime begitu perangkat kembali terhubung ke WiFi atau jaringan pabrik.",
-    highlights: [
-      "Role-Based Access Control (RBAC) ketat: Operator (lapor), Pengawas (verifikasi), Mekanik (eksekusi pengerjaan), Supervisor (evaluasi).",
-      "Antrean SQLite Lokal + Auto-Sync: Menjamin 0% kehilangan data kerusakan saat di lokasi minim sinyal.",
-      "Engine Ekspor Dokumen Resmi: Generate rekapitulasi laporan ke format formal PDF dan lembar kerja Excel langsung dari perangkat.",
-      "Kompresi Citra Teknis Otomatis: Memangkas ukuran foto bukti kerusakan secara cerdas sebelum upload ke storage cloud.",
-      "Arsitektur Aman Multiplatform: Conditional imports yang dapat dijalankan di Mobile Android dan Web Dashboard operasional."
-    ],
-    techStack: ["Flutter", "Supabase PostgreSQL", "SQLite Local Queue", "Realtime Auth", "Excel & PDF Engine"],
-    actionUrl: "#",
-    actionLabel: "Studi Kasus Internal Perusahaan"
-  },
   shift_calendar: {
     badge: "Workplace Utility • Internal Production v1.1.9",
     badgeClass: "badge-blue",
@@ -77,22 +60,22 @@ const CASE_STUDIES = {
     actionUrl: "#",
     actionLabel: "Alat Operasional Internal"
   },
-  sebarbahagia: {
-    badge: "Web Application • Modern Next.js",
+  opencode_termux: {
+    badge: "Developer Tool • Open Source",
     badgeClass: "badge-cyan",
-    title: "FrostHoot Invite — Dynamic Wedding Invitation Platform",
-    subtitle: "Web Aplikasi Undangan Pernikahan Digital Berbasis Next.js & Supabase",
-    problem: "Kebutuhan platform undangan pernikahan digital yang cepat dimuat, hemat kuota tamu, mudah disesuaikan per klien, dan memiliki sistem RSVP serta amplop digital yang andal.",
-    solution: "Platform single-configuration di mana data klien cukup diset melalui satu file config, didukung backend Supabase untuk pencatatan tamu dan ucapan secara realtime.",
+    title: "OpenCode Termux — AI Coding Agent Native di Android",
+    subtitle: "OpenCode 2 di Termux aarch64 tanpa proot, tanpa Ubuntu, dan tanpa root",
+    problem: "Binary resmi OpenCode linux-arm64 dibangun untuk glibc, sedangkan Termux memakai Bionic. Menjalankannya langsung gagal, sementara proot Ubuntu terlalu berat untuk HP dan memakan storage.",
+    solution: "Installer memakai glibc-runner Termux, mem-patch interpreter ELF dengan patchelf, menulis launcher yang menghapus LD_PRELOAD, menstabilkan PTY helper, dan menyediakan skrip repatch, health check, backup, serta sandbox mode.",
     highlights: [
-      "Personalisasi Nama Tamu Dinamis via parameter URL otomatis.",
-      "Hitung mundur interaktif, galeri foto teroptimasi, dan pemutar musik latar responsif.",
-      "Penyimpanan RSVP dan ucapan doa permanen terhubung ke database Supabase.",
-      "Desain adaptif mobile-first dengan animasi scroll reveal halus."
+      "Native Termux aarch64: glibc loader + patchelf, tanpa proot dan tanpa root.",
+      "Launcher PTY stabil dengan OPENCODE_PTY_BIN dan socket di $PREFIX/tmp/oc-pty.",
+      "Installer, repatch, health check, backup terenkripsi, dan sandbox mode.",
+      "Dokumentasi teknis lengkap plus bot Telegram daily/trading."
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
-    actionUrl: "#",
-    actionLabel: "Web Platform Showcase"
+    techStack: ["Bash", "Termux", "glibc", "patchelf", "OpenCode"],
+    actionUrl: STUDIO_CONFIG.links.opencodeRepo,
+    actionLabel: "Buka Repo GitHub"
   }
 };
 
@@ -104,10 +87,10 @@ function initTypingAnimation() {
   if (!targetElement) return;
 
   const phrases = [
+    "Waktu Shalat · Shift Calendar · OpenCode Termux",
+    "Offline-First Apps & AI Coding di Android",
     "Operator by Day ⚙️ · Indie App Builder by Night 🌙",
-    "AI-Assisted Mobile Developer 🤖",
-    "Offline-First Architect & Flutter Engineer ⚡",
-    "Turning Real-World Operational Problems into Apps 🚀"
+    "Turning Real-World Problems into Apps 🚀"
   ];
 
   let phraseIndex = 0;
