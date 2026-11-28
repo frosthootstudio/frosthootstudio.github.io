@@ -1068,6 +1068,10 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
+.contact-badge {
+  margin-bottom: 1.2rem;
+}
+
 .contact-title {
   font-size: clamp(1.8rem, 3.5vw, 2.5rem);
   margin-bottom: 1rem;
@@ -1076,7 +1080,7 @@ h1, h2, h3, h4 {
 .contact-desc {
   max-width: 600px;
   margin: 0 auto 2.2rem;
-  color: var(--text-muted);
+  color: #94A3B8;
   font-size: 1.02rem;
 }
 
@@ -1088,20 +1092,45 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
+.contact-channels .btn {
+  min-height: 48px;
+}
+
 .email-copy-bar {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
+  max-width: 100%;
+  margin-top: 1rem;
   background: rgba(0, 0, 0, 0.4);
   padding: 0.4rem 0.6rem 0.4rem 1.2rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
 }
 
+.email-copy-bar .btn {
+  min-height: 40px;
+}
+
 .email-address {
   font-family: var(--font-mono);
   color: var(--accent-cyan);
   font-size: 0.9rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.email-address:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-box .btn:focus-visible,
+.email-address:focus-visible,
+.footer-link:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 /* ==========================================================================
@@ -1109,10 +1138,14 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 2.5rem 0;
-  margin-top: 4rem;
+  padding: 2.25rem 0;
+  margin-top: 0;
   font-size: 0.86rem;
-  color: var(--text-muted);
+  color: #94A3B8;
+}
+
+.site-footer strong {
+  color: var(--text-main);
 }
 
 .footer-wrap {
@@ -1126,12 +1159,16 @@ h1, h2, h3, h4 {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
   list-style: none;
 }
 
 .footer-link {
-  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #CBD5E1;
   text-decoration: none;
   transition: color var(--transition-fast);
 }
@@ -1518,6 +1555,70 @@ h1, h2, h3, h4 {
 
   .about-card {
     padding: 1.6rem 1.35rem;
+  }
+
+  .contact-box {
+    padding: 2.2rem 1.25rem;
+  }
+
+  .contact-desc {
+    font-size: 0.96rem;
+    margin-bottom: 1.7rem;
+  }
+
+  .contact-channels {
+    gap: 0.7rem;
+  }
+
+  .contact-channels .btn {
+    flex: 1 1 220px;
+  }
+
+  .email-copy-bar {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+  }
+
+  .email-address {
+    text-align: center;
+    font-size: 0.84rem;
+  }
+
+  .email-copy-bar .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .site-footer {
+    padding: 2rem 0;
+    font-size: 0.82rem;
+  }
+
+  .footer-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .footer-links {
+    width: 100%;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .footer-link {
+    min-height: 44px;
+  }
+
+  .toast-msg {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    justify-content: center;
+    text-align: center;
   }
 
   .modal-container {

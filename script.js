@@ -287,27 +287,97 @@ function initCopyEmail() {
   const copyBtn = document.getElementById("copyEmailBtn");
   const emailTextElem = document.getElementById("emailAddressText");
   const toast = document.getElementById("toastMsg");
+  let toastTimer;
 
   if (!copyBtn) return;
 
-  copyBtn.addEventListener("click", () => {
-    const emailToCopy = emailTextElem ? emailTextElem.textContent.trim() : STUDIO_CONFIG.email;
-
-    navigator.clipboard.writeText(emailToCopy).then(() => {
-      showToast("Email berhasil disalin ke clipboard!");
-    }).catch(() => {
-      showToast("Email: " + emailToCopy);
-    });
-  });
-
-  function showToast(message) {
+  function showToast(message, duration = 3600) {
     if (!toast) return;
+    window.clearTimeout(toastTimer);
     toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => {
+    toastTimer = window.setTimeout(() => {
       toast.classList.remove("show");
-    }, 3200);
+    }, duration);
   }
+
+  function legacyCopy(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.setAttribute("tabindex", "-1");
+    textarea.style.position = "fixed";
+    textarea.style.top = "0";
+    textarea.style.left = "-9999px";
+    textarea.style.fontSize = "16px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+
+    let copied = false;
+    try {
+      copied = typeof document.execCommand === "function" && document.execCommand("copy");
+    } catch (_) {
+      copied = false;
+    }
+
+    textarea.remove();
+    return copied;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Clipboard API can be blocked; try the legacy path below.
+      }
+    }
+    return legacyCopy(text);
+  }
+
+  function selectEmailText() {
+    if (!emailTextElem) return false;
+    const selection = window.getSelection();
+    if (!selection) return false;
+
+    try {
+      emailTextElem.focus({ preventScroll: true });
+      const range = document.createRange();
+      range.selectNodeContents(emailTextElem);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  copyBtn.addEventListener("click", async () => {
+    const emailToCopy = emailTextElem ? emailTextElem.textContent.trim() : STUDIO_CONFIG.email;
+    const copied = await copyText(emailToCopy);
+
+    if (copied) {
+      showToast("Email berhasil disalin.");
+      return;
+    }
+
+    if (selectEmailText()) {
+      showToast("Clipboard diblokir. Email sudah dipilih—salin manual.", 5200);
+    } else {
+      showToast(`Clipboard tidak tersedia. Salin manual: ${emailToCopy}`, 5200);
+    }
+  });
+}
+
+// ==========================================================================
+// COPYRIGHT YEAR (footer)
+// ==========================================================================
+function initCopyrightYear() {
+  const yearTarget = document.getElementById("copyrightYear");
+  if (yearTarget) yearTarget.textContent = Math.max(2026, new Date().getFullYear());
 }
 
 // ==========================================================================
@@ -393,5 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   initModalHandlers();
   initCopyEmail();
+  initCopyrightYear();
   initNavigation();
 });
