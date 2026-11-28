@@ -343,47 +343,56 @@
       </div>
     </section>
 
-    <!-- Why Me / The Operator-Developer Advantage -->
+    <!-- How I Work / Operator-Developer Advantage -->
     <section class="section" id="advantage">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">// Nilai Tambah &amp; Filosofi</span>
-          <h2 class="section-title">Mengapa Pendekatan Operator-Developer Berbeda?</h2>
+          <span class="section-label">// Cara Kerja</span>
+          <h2 class="section-title">Dari Masalah Lapangan ke Produk yang Dipakai</h2>
           <p class="section-desc">
-            Bukan sekadar menulis kode dari tutorial. Setiap solusi lahir dari pemahaman mendalam atas friksi operasional nyata.
+            Tiga prinsip yang saya pakai saat menerjemahkan kebutuhan operasional
+            menjadi aplikasi. Contoh nyatanya ada di produk-produk di atas.
           </p>
         </div>
 
         <div class="advantage-grid">
-          <div class="advantage-card">
-            <div class="advantage-icon-wrap">⚙️</div>
-            <h3>Empati Masalah Lapangan yang Kuat</h3>
+          <article class="advantage-card">
+            <div class="advantage-icon-wrap" aria-hidden="true">🏭</div>
+            <h3>Mulai dari alur kerja nyata</h3>
             <p>
-              Sebagai operator industri di siang hari, saya merasakan langsung bagaimana software yang lambat, 
-              rumit, atau bergantung pada sinyal internet dapat mengacaukan operasional. Saya merancang aplikasi yang 
-              langsung menyelesaikan masalah tanpa kerumitan yang tidak perlu.
+              Saya bekerja sebagai operator industri, jadi kebutuhan seperti rotasi
+              4 tim, perpindahan jam shift, dan hari libur nasional bukan asumsi.
+              Shift Calendar dibangun dari alur itu: siklus 12 hari dihitung
+              otomatis, widget layar utama menampilkan shift hari ini, dan catatan
+              harian tersimpan di perangkat.
             </p>
-          </div>
+          </article>
 
-          <div class="advantage-card">
-            <div class="advantage-icon-wrap">📶</div>
-            <h3>Filosofi Mutlak Offline-First</h3>
+          <article class="advantage-card">
+            <div class="advantage-icon-wrap" aria-hidden="true">📴</div>
+            <h3>Offline untuk fungsi yang memang perlu</h3>
             <p>
-              Aplikasi modern tidak boleh berhenti bekerja hanya karena sinyal seluler putus. Saya membangun 
-              arsitektur penyimpanan lokal (SQLite, Hive) dengan sinkronisasi cerdas saat kembali online, 
-              menghindari crash dan menjaga integritas data pengguna.
+              Tidak semua fitur harus bergantung pada koneksi. Waktu Shalat
+              menghitung jadwal dan kiblat di perangkat, menyimpan teks Al-Qur'an
+              serta tafsir di penyimpanan lokal, dan menyimpan murottal setelah
+              diunduh. Shift Calendar tetap bisa menghitung jadwal tanpa koneksi;
+              data hari libur memakai data lokal sebagai cadangan saat sinkronisasi
+              tidak tersedia.
             </p>
-          </div>
+          </article>
 
-          <div class="advantage-card">
-            <div class="advantage-icon-wrap">🤖</div>
-            <h3>AI-Assisted High Velocity Engineering</h3>
+          <article class="advantage-card">
+            <div class="advantage-icon-wrap" aria-hidden="true">🤖</div>
+            <h3>AI mempercepat, saya tetap memverifikasi</h3>
             <p>
-              Memadukan kecerdasan AI mutakhir (Gemini, Claude, Cursor) dalam proses rekayasa perangkat lunak. 
-              Hasilnya: kecepatan prototyping layaknya tim besar, kode bersih dengan arsitektur modular, 
-              dan pengujian skenario ekstrem yang menyeluruh.
+              Saya memakai alat bantu coding berbasis AI untuk menyusun draf,
+              mencari referensi, dan merapikan ulang kode. Keputusan arsitektur,
+              pengecekan kode, pengujian, dan validasi perilaku tetap saya lakukan
+              sebelum perubahan dianggap selesai. Contohnya, OpenCode Termux punya
+              pemeriksaan instalasi dan ruang uji terisolasi—bukan sekadar menyalin
+              perintah. AI mempercepat proses, bukan menggantikan penilaian.
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -470,6 +479,41 @@
                 <span class="tech-row-tag">Termux Scripts</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Maker -->
+    <section class="section about-section" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about-card">
+          <span class="section-label">// Tentang Pembuat</span>
+          <h2 class="section-title" id="aboutTitle">Babah — operator industri dan pengembang mandiri</h2>
+
+          <div class="about-copy">
+            <p>
+              Saya Babah. Sehari-hari saya bekerja sebagai operator industri; di luar
+              shift, saya membangun aplikasi mandiri melalui FrostHoot Studio.
+            </p>
+            <p>
+              Waktu Shalat, Shift Calendar, dan OpenCode Termux lahir dari kebutuhan
+              yang saya temui sendiri: ibadah yang tetap praktis, jadwal kerja rotasi
+              yang jelas, dan keinginan menjalankan alat coding berbasis AI di
+              Android. Saya mengerjakan perancangan, pembuatan, dan pengujian ketiga
+              proyek itu, dengan AI sebagai alat bantu yang tetap saya periksa.
+            </p>
+          </div>
+
+          <div class="about-links">
+            <a href="mailto:frosthoot.studio@gmail.com" class="about-link" aria-label="Kirim email ke frosthoot.studio@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Email
+            </a>
+            <a href="https://github.com/frosthootstudio" target="_blank" rel="noopener noreferrer" class="about-link" aria-label="Buka profil GitHub FrostHoot Studio (tab baru)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
           </div>
         </div>
       </div>
