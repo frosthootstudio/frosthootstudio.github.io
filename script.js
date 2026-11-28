@@ -74,11 +74,11 @@ const CASE_STUDIES = {
     badge: "Developer Tool • Open Source v0.2.4",
     badgeClass: "badge-cyan",
     title: "OpenCode Termux — AI Coding Agent Native di Android",
-    subtitle: "OpenCode 2 di Termux aarch64, tanpa proot, Ubuntu, atau root.",
+    subtitle: "OpenCode v2 di Termux Android aarch64, tanpa proot, Ubuntu, atau root.",
     problem: "Binary resmi OpenCode linux-arm64 dibangun untuk glibc, sedangkan Termux memakai Bionic. Menjalankannya langsung gagal, sementara proot Ubuntu terlalu berat untuk HP dan memakan storage.",
     solution: "Installer memakai glibc-runner Termux, mem-patch interpreter ELF dengan patchelf, menulis launcher yang menghapus LD_PRELOAD, dan menstabilkan PTY helper. Tersedia skrip repatch, health check, backup GPG opsional, serta mode sandbox.",
     highlights: [
-      "OpenCode 2 native di Termux aarch64; tanpa proot dan tanpa root.",
+      "OpenCode v2 native di Termux aarch64; tanpa proot dan tanpa root.",
       "Launcher PTY stabil, opencode-repatch, dan opencode-health.",
       "opencode-backup dengan enkripsi GPG opsional; mode --sandbox mengisolasi data.",
       "Lisensi MIT; dokumentasi instalasi, troubleshooting, dan kompatibilitas."
@@ -255,6 +255,9 @@ function initModalHandlers() {
         modalActionBtn.textContent = data.actionLabel;
         modalActionBtn.target = "_blank";
         modalActionBtn.rel = "noopener noreferrer";
+      } else {
+        modalActionBtn.removeAttribute("href");
+        modalActionBtn.textContent = "";
       }
 
       modalOverlay.classList.add("active");

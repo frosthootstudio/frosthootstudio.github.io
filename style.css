@@ -383,7 +383,7 @@ h1, h2, h3, h4 {
    Hero Section
    ========================================================================== */
 .hero {
-  padding: 5.5rem 0 3.5rem;
+  padding: 5.5rem 0 0;
   text-align: center;
   position: relative;
 }
@@ -458,46 +458,6 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: 1.2rem;
   flex-wrap: wrap;
-  margin-bottom: 3.5rem;
-}
-
-/* Stats / Value Bar */
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-
-.stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.4rem 1.2rem;
-  text-align: center;
-  backdrop-filter: blur(12px);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
-}
-
-.stat-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-active);
-}
-
-.stat-number {
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.2rem;
-  font-family: var(--font-mono);
-}
-
-.stat-label {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -937,8 +897,16 @@ h1, h2, h3, h4 {
 .about-card .section-title {
   text-align: left;
   font-size: clamp(1.65rem, 3.2vw, 2.2rem);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.45rem;
   max-width: 760px;
+}
+
+.about-since {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+  margin-bottom: 1.1rem;
 }
 
 .about-copy {
@@ -1427,7 +1395,7 @@ h1, h2, h3, h4 {
   }
 
   .hero {
-    padding: 3.5rem 0 2rem;
+    padding: 3.5rem 0 0;
   }
 
   .projects-grid {
@@ -1478,7 +1446,7 @@ h1, h2, h3, h4 {
   }
 
   .hero {
-    padding: 3rem 0 2rem;
+    padding: 3rem 0 0;
   }
 
   .hero-title {
